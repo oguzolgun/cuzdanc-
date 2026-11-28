@@ -2328,8 +2328,8 @@
       "erkek-deri-cuzdan/isimli",
       "erkege-hediye"
     ],
-    "shortDescription": "Üç katlı fonksiyonel iç düzeni gizli mıknatıslı üst kapakla birleştiren Poyraz hakiki deri cüzdan; Haki ve Kahve renk alternatifleri ve isteğe bağlı isim veya logo baskısıyla düzenli ve güvenli taşıma deneyimi sunar.",
-    "longDescription": "Poyraz El Yapımı Mıknatıslı Deri Cüzdan, yoğun günlük tempoda hem bol kart kapasitesine hem de şık ve düzenli bir katlanır forma ihtiyaç duyan kullanıcılar için atölyemizde titizlikle tasarlanmıştır. Üç panelli geniş açılımı sayesinde sık kullandığınız banka kartlarını, kimliklerinizi ve nakit banknotlarınızı üst üste yığmadan ayrı bölmelerde kolayca organize edebilirsiniz. Kapak altında yer alan gizli mıknatıslı kilit sistemi, ekstra kalın bir kayışa ihtiyaç duymadan cüzdanınızı tek dokunuşla sessizce kapatır ve cebinizde ya da çantanızda dağılmasını önler. Doğal yağlı crazy horse dokusuna sahip hakiki derisi temas ve kullanım sıklığına bağlı olarak zaman içinde benzersiz, sıcak bir patina karakteri kazanır. Çift kanat dikişleri ve pürüzsüz kenar işçiliği günlük aşınmalara karşı uzun ömürlü dayanıklılık sunar. Haki tonunun doğal mat duruşu ile derin Kahve renginin klasik ağırlığı kaban, ceket ve günlük casual kombinlerle zahmetsiz uyum yakalar. Ürün sayfasındaki Kişiselleştirme Alanı üzerinden ücretsiz isim yazdırma veya özel logo ekleme seçenekleriyle kendinize ya da sevdiklerinize özel kalıcı bir hatıra oluşturabilirsiniz.",
+    "shortDescription": "Üç katlı fonksiyonel iç düzeni gizli mıknatıslı üst kapakla birleştiren Poyraz hakiki deri cüzdan; Taba, Siyah, Haki ve Kahve renkleriyle düzenli taşıma deneyimi sunar.",
+    "longDescription": "Poyraz El Yapımı Mıknatıslı Deri Cüzdan, yoğun günlük tempoda hem bol kart kapasitesine hem de şık ve düzenli bir katlanır forma ihtiyaç duyan kullanıcılar için atölyemizde titizlikle tasarlanmıştır. Üç panelli geniş açılımı sayesinde sık kullandığınız banka kartlarını, kimliklerinizi ve nakit banknotlarınızı üst üste yığmadan ayrı bölmelerde kolayca organize edebilirsiniz. Kapak altında yer alan gizli mıknatıslı kilit sistemi, ekstra kalın bir kayışa ihtiyaç duymadan cüzdanınızı tek dokunuşla sessizce kapatır ve cebinizde ya da çantanızda dağılmasını önler. Doğal yağlı crazy horse dokusuna sahip hakiki derisi temas ve kullanım sıklığına bağlı olarak zaman içinde benzersiz, sıcak bir patina karakteri kazanır. Çift kanat dikişleri ve pürüzsüz kenar işçiliği günlük aşınmalara karşı uzun ömürlü dayanıklılık sunar. Taba, Siyah, Haki ve Kahve renk seçenekleri kaban, ceket ve günlük casual kombinlerle zahmetsiz uyum yakalar; ister klasik siyah duruşu ister doğal taba sıcaklığını tercih edebilirsiniz. Ürün sayfasındaki Kişiselleştirme Alanı üzerinden ücretsiz isim yazdırma veya özel logo ekleme seçenekleriyle kendinize ya da sevdiklerinize özel kalıcı bir hatıra oluşturabilirsiniz.",
     "features": [
       "Doğal damarlı ve patina kazanan hakiki deri yüzey",
       "Üç panelli geniş açılımlı kartlık ve düzenleme yapısı",
@@ -2350,6 +2350,84 @@
       "Derinin formunu korumak için aşırı nemli ortamlarda bekletmeyiniz."
     ],
     "variants": [
+      {
+        "renk": "Taba",
+        "renkSlug": "taba",
+        "colorHex": "#a85c2d",
+        "sku": "ELN-POY-TABA",
+        "price": "TODO",
+        "seoTitle": "Poyraz Taba Mıknatıslı Deri Cüzdan | Elons Leather",
+        "images": [
+          {
+            "full": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-1-ana-gorsel.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-1-ana-gorsel-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Taba mıknatıslı hakiki deri cüzdan - ana stüdyo görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-2-acik-gorunum.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-2-acik-gorunum-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Taba mıknatıslı hakiki deri cüzdan - açık görünüm ve kart bölmeleri"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-3-yasam-tarzi.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-3-yasam-tarzi-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Taba mıknatıslı hakiki deri cüzdan - yaşam tarzı kullanım çekimi"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-4-detay.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-taba-miknatisli-deri-cuzdan-4-detay-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Taba mıknatıslı hakiki deri cüzdan - doku ve dikiş detayı"
+          }
+        ],
+        "inStock": true
+      },
+      {
+        "renk": "Siyah",
+        "renkSlug": "siyah",
+        "colorHex": "#1c1b19",
+        "sku": "ELN-POY-SIYAH",
+        "price": "TODO",
+        "seoTitle": "Poyraz Siyah Mıknatıslı Deri Cüzdan | Elons Leather",
+        "images": [
+          {
+            "full": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-1-ana-gorsel.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-1-ana-gorsel-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Siyah mıknatıslı hakiki deri cüzdan - ana stüdyo görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-2-acik-gorunum.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-2-acik-gorunum-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Siyah mıknatıslı hakiki deri cüzdan - açık görünüm ve kart bölmeleri"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-3-yasam-tarzi.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-3-yasam-tarzi-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Siyah mıknatıslı hakiki deri cüzdan - yaşam tarzı kullanım çekimi"
+          },
+          {
+            "full": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-4-detay.webp",
+            "thumb": "/assets/products/elon-leather-poyraz-siyah-miknatisli-deri-cuzdan-4-detay-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Poyraz Siyah mıknatıslı hakiki deri cüzdan - doku ve dikiş detayı"
+          }
+        ],
+        "inStock": true
+      },
       {
         "renk": "Haki",
         "renkSlug": "haki",
@@ -2439,7 +2517,7 @@
     "faq": [
       {
         "question": "Poyraz cüzdan hangi renk seçenekleriyle sunuluyor?",
-        "answer": "Poyraz modeli doğal dokulu Haki ve klasik Kahve olmak üzere iki farklı hakiki deri seçeneğine sahiptir."
+        "answer": "Poyraz modeli doğal dokulu Taba, Siyah, Haki ve Kahve olmak üzere dört farklı hakiki deri seçeneğine sahiptir."
       },
       {
         "question": "Poyraz cüzdanın kapama sistemi nasıldır?",
@@ -2452,12 +2530,222 @@
     ],
     "relatedProducts": [
       "lodos-pro-miknatisli-deri-cuzdan",
-      "lodos-miknatisli-deri-cuzdan",
+      "palamar-klasik-deri-kemer",
       "palamar-orgu-kemer"
     ],
     "seo": {
       "title": "Poyraz Mıknatıslı Hakiki Deri Cüzdan | Elons Leather",
-      "metaDescription": "El yapımı Poyraz mıknatıslı hakiki deri cüzdan. Haki ve Kahve renk seçenekleri, üç katlı düzen, isim ve logo baskı imkânıyla hemen keşfedin."
+      "metaDescription": "El yapımı Poyraz mıknatıslı hakiki deri cüzdan. Taba, Siyah, Haki ve Kahve renkleri, üç katlı düzen ve ücretsiz isim baskısıyla hemen keşfedin."
+    }
+  },
+  {
+    "id": "palamar-klasik",
+    "slug": "palamar-klasik-deri-kemer",
+    "sourceFolder": "PALAMAR KLASİK",
+    "name": "Palamar Klasik Pirinç Tokalı Hakiki Deri Kemer",
+    "modelName": "Palamar Klasik",
+    "productType": "Deri Kemer",
+    "primaryCategory": "deri-aksesuar/deri-kemer",
+    "extraCategories": [
+      "erkege-hediye",
+      "erkege-hediye/hediye-seti"
+    ],
+    "shortDescription": "Tek parça taba hakiki deriden üretilen Palamar Klasik kemer; mat eskitme pirinç dikdörtgen tokası, koyu kenar boyası ve el işçiliği perçin detayıyla zamansız duruş sunar.",
+    "longDescription": "Palamar Klasik Pirinç Tokalı Hakiki Deri Kemer, yalın formda yüksek deri kalitesi ve sıcak eskitme metal uyumu arayanlar için atölyemizde özenle hazırlanmıştır. Tek katmanlı kalın tam damarlı hakiki deri gövdesi zamanla bel formunuza doğal biçimde uyum sağlarken esneme ve deformasyona karşı güçlü direnç gösterir. Kemer boyunca özenle uygulanan koyu tonlu kenar boyası ve pürüzsüz zımparalanmış kenar kesiti el işçiliğinin net imzasını taşır. Köprü halkasını ve toka bağlantısını sağlamlaştıran yuvarlak perçin detayıyla birleşen mat eskitme pirinç dikdörtgen toka, sıcak Taba deri tonuyla kusursuz bir kontrast yakalar. Günlük jean ve kanvas pantolonlardan kumaş ofis kombinlerine, keten yazlıklardan kaşe kaban dönemlerine kadar her gardıroba zahmetsizce eşlik eder. Üzerindeki doğal deri lifleri kullanım ve el teması arttıkça koyulaşıp zenginleşerek yalnızca size özgü bir patina kazanır. Ürün sayfasındaki Kişiselleştirme Alanı üzerinden ücretsiz sıcak gofraj isim baskısı veya özel logo baskısı seçeneklerini tercih ederek günlük stiliniz için kalıcı bir parça ya da sevdiklerinize şık ve ömürlük bir armağan oluşturabilirsiniz.",
+    "features": [
+      "Tek parça tam damarlı taba hakiki deri gövde",
+      "Mat eskitme pirinç dikdörtgen toka ve sağlam perçin bağlantısı",
+      "Koyu tonlu pürüzsüz el işçiliği kenar boyası ve bitiş",
+      "Jean, kanvas ve kumaş pantolonlara uyumlu sade tasarım"
+    ],
+    "specs": {
+      "boyut": "TODO",
+      "kartKapasitesi": "TODO",
+      "banknotBolmesi": "TODO",
+      "kapama": "TODO",
+      "malzeme": "Hakiki deri & pirinç toka",
+      "uretim": "El yapımı"
+    },
+    "careInstructions": [
+      "Kullanmadığınız dönemlerde gevşek rulo yaparak veya toka kısmından asarak kuru ortamda saklayınız.",
+      "Islak mendil, kolonya, alkol ve kimyasal temizleyicilerden uzak tutunuz.",
+      "Günlük toz temizliği için yalnızca yumuşak ve kuru pamuklu bir bez kullanınız."
+    ],
+    "variants": [
+      {
+        "renk": "Taba",
+        "renkSlug": "taba",
+        "colorHex": "#96481e",
+        "sku": "ELN-PALKLS-TABA",
+        "price": "TODO",
+        "seoTitle": "Palamar Klasik Taba Deri Kemer | Elons Leather",
+        "images": [
+          {
+            "full": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-1-ana-gorsel.webp",
+            "thumb": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-1-ana-gorsel-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Klasik taba pirinç tokalı hakiki deri kemer - ana stüdyo görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-2-acik-gorunum.webp",
+            "thumb": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-2-acik-gorunum-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Klasik taba pirinç tokalı hakiki deri kemer - açık uzunluk görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-3-yasam-tarzi.webp",
+            "thumb": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-3-yasam-tarzi-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Klasik taba pirinç tokalı hakiki deri kemer - yaşam tarzı kullanım çekimi"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-4-detay.webp",
+            "thumb": "/assets/products/elon-leather-palamar-klasik-taba-pirinc-tokali-deri-kemer-4-detay-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Klasik taba pirinç tokalı hakiki deri kemer - toka ve perçin detayı"
+          }
+        ],
+        "inStock": true
+      }
+    ],
+    "personalization": {
+      "isimYazdirma": true,
+      "logoEkleme": true,
+      "gorselBaski": false,
+      "extraPrice": 0,
+      "logoExtraPrice": 150
+    },
+    "faq": [
+      {
+        "question": "Palamar Klasik kemer tek parça hakiki deriden mi üretiliyor?",
+        "answer": "Evet, tek katmanlı tam damarlı hakiki dana derisinden el işçiliği kenar boyaması ile üretilmektedir."
+      },
+      {
+        "question": "Kemer tokası hangi malzemeden yapılmıştır?",
+        "answer": "Sıcak Taba deri dokusuyla uyumlu mat eskitme pirinç dikdörtgen toka ve sağlam perçin bağlantısı kullanılmıştır."
+      },
+      {
+        "question": "Palamar Klasik kemere isim veya logo baskısı yaptırabilir miyim?",
+        "answer": "Evet. Ücretsiz sıcak gofraj isim baskısı ve ek +150 TL logo baskısı seçenekleri mevcuttur."
+      }
+    ],
+    "relatedProducts": [
+      "palamar-fume-deri-kemer",
+      "palamar-orgu-kemer",
+      "poyraz-miknatisli-deri-cuzdan"
+    ],
+    "seo": {
+      "title": "Palamar Klasik Pirinç Tokalı Deri Kemer | Elons Leather",
+      "metaDescription": "El yapımı hakiki deri Palamar Klasik kemer. Taba rengi, eskitme pirinç dikdörtgen toka, ömürlük tek parça deri ve ücretsiz isim baskısıyla inceleyin."
+    }
+  },
+  {
+    "id": "palamar-fume",
+    "slug": "palamar-fume-deri-kemer",
+    "sourceFolder": "PALAMAR FÜME",
+    "name": "Palamar Füme Tokalı Dikişli Hakiki Deri Kemer",
+    "modelName": "Palamar Füme",
+    "productType": "Dikişli Deri Kemer",
+    "primaryCategory": "deri-aksesuar/deri-kemer",
+    "extraCategories": [
+      "erkege-hediye",
+      "erkege-hediye/hediye-seti"
+    ],
+    "shortDescription": "Çift sıra kenar dikişli taba hakiki derisi ve mat koyu füme metal tokasıyla Palamar Füme kemer; klasik ofis kombinlerinden günlük jean stiline kadar keskin uyum sağlar.",
+    "longDescription": "Palamar Füme Tokalı Dikişli Hakiki Deri Kemer, klasik deri kemer çizgisini çift sıra paralel kenar dikişi ve modern koyu metal toka dokunuşuyla bir araya getiren seçkin bir atölye tasarımıdır. Taba rengindeki hakiki deri gövdesinin iki kenarını çevreleyen ince ve sık dikiş hattı kemere hem belirgin bir estetik çerçeve hem de uzun yıllar formunu koruyan ekstra gerginlik dayanımı kazandırır. Koyu füme tonlu parlak çizgilere sahip dikdörtgen metal toka ile tokayı sabitleyen dokulu koyu perçin detayı, taba derinin sıcak rengini dengeli biçimde öne çıkarır. Takım elbise ve kumaş pantolonlarda net, ölçülü bir görünüm sunarken günlük chino pantolonlar ve koyu denimlerle de güçlü bir karakter uyumu yakalar. Kullanıldıkça yumuşayan ve doğal patina geliştiren hakiki deri dokusu belinizde gün boyu konforlu bir duruş sağlar. Dilerseniz ürün sayfasındaki Kişiselleştirme Alanı üzerinden kemer ucuna ücretsiz sıcak gofraj isim baskısı veya +150 TL farkla özel logo baskısı ekleterek kişisel kullanımınızı ya da hediye seçiminizi benzersiz bir imzaya dönüştürebilirsiniz.",
+    "features": [
+      "Çift sıra paralel kenar dikişli taba hakiki deri gövde",
+      "Koyu füme dikdörtgen metal toka ve dokulu perçin bağlantısı",
+      "Uzun ömürlü form koruyan güçlendirilmiş kenar dikiş hattı",
+      "Ofis, chino ve denim kombinlerine keskin ve modern uyum"
+    ],
+    "specs": {
+      "boyut": "TODO",
+      "kartKapasitesi": "TODO",
+      "banknotBolmesi": "TODO",
+      "kapama": "TODO",
+      "malzeme": "Hakiki deri & füme metal toka",
+      "uretim": "El yapımı"
+    },
+    "careInstructions": [
+      "Kullanmadığınız dönemlerde gevşek rulo halinde veya toka ucundan asarak muhafaza ediniz.",
+      "Çamaşır makinesinde yıkamayınız; alkol ve kimyasal çözücülerle temas ettirmeyiniz.",
+      "Koyu füme toka ve deri yüzeyi kuru, yumuşak pamuklu bezle siliniz."
+    ],
+    "variants": [
+      {
+        "renk": "Taba",
+        "renkSlug": "taba",
+        "colorHex": "#96481e",
+        "sku": "ELN-PALFUM-TABA",
+        "price": "TODO",
+        "seoTitle": "Palamar Füme Tokalı Taba Deri Kemer | Elons Leather",
+        "images": [
+          {
+            "full": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-1-ana-gorsel.webp",
+            "thumb": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-1-ana-gorsel-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Füme tokalı dikişli taba hakiki deri kemer - ana stüdyo görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-2-acik-gorunum.webp",
+            "thumb": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-2-acik-gorunum-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Füme tokalı dikişli taba hakiki deri kemer - açık uzunluk görünümü"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-3-yasam-tarzi.webp",
+            "thumb": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-3-yasam-tarzi-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Füme tokalı dikişli taba hakiki deri kemer - yaşam tarzı kullanım çekimi"
+          },
+          {
+            "full": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-4-detay.webp",
+            "thumb": "/assets/products/elon-leather-palamar-taba-fume-tokali-dikisli-deri-kemer-4-detay-600.webp",
+            "width": 1200,
+            "height": 1800,
+            "alt": "Palamar Füme tokalı dikişli taba hakiki deri kemer - kenar dikişi ve füme toka detayı"
+          }
+        ],
+        "inStock": true
+      }
+    ],
+    "personalization": {
+      "isimYazdirma": true,
+      "logoEkleme": true,
+      "gorselBaski": false,
+      "extraPrice": 0,
+      "logoExtraPrice": 150
+    },
+    "faq": [
+      {
+        "question": "Palamar Füme modelinin Palamar Klasik'ten farkı nedir?",
+        "answer": "Palamar Füme modeli çift sıra paralel kenar dikişine ve koyu füme metal dikdörtgen tokaya sahipken, Palamar Klasik dikişsiz tek parça gövde ve eskitme pirinç tokayla sunulur."
+      },
+      {
+        "question": "Kenar dikişleri ne işe yarar?",
+        "answer": "Çift sıra dikiş hattı hem estetik bir çerçeve sunar hem de uzun süreli kullanımda derinin sarkmasını ve esnemesini önler."
+      },
+      {
+        "question": "Dikişli Taba kemere isim yazdırılabilir mi?",
+        "answer": "Evet. Ücretsiz sıcak gofraj isim baskısı ve +150 TL farkla özel logo baskısı seçenekleri sunulmaktadır."
+      }
+    ],
+    "relatedProducts": [
+      "palamar-klasik-deri-kemer",
+      "palamar-orgu-kemer",
+      "poyraz-miknatisli-deri-cuzdan"
+    ],
+    "seo": {
+      "title": "Palamar Füme Tokalı Dikişli Deri Kemer | Elons Leather",
+      "metaDescription": "Çift dikişli Taba hakiki deriden Palamar Füme kemer. Mat koyu füme metal tokası, özenli kenar işçiliği ve ücretsiz isim baskısıyla koleksiyonu keşfedin."
     }
   },
   {
@@ -2556,9 +2844,9 @@
       }
     ],
     "relatedProducts": [
-      "halat-deri-bileklik",
-      "poyraz-miknatisli-deri-cuzdan",
-      "lodos-pro-miknatisli-deri-cuzdan"
+      "palamar-klasik-deri-kemer",
+      "palamar-fume-deri-kemer",
+      "poyraz-miknatisli-deri-cuzdan"
     ],
     "seo": {
       "title": "Palamar Örgü Taba Esnek Deri Kemer | Elons Leather",

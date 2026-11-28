@@ -322,7 +322,7 @@ export function buildAllCategoriesSeo(
   const canonical = absUrl(config.siteUrl, '/kategoriler/')
   const title = 'Tüm Kategoriler & Deri Koleksiyonları | Elons Leather'
   const description =
-    'Elons Leather el yapımı erkek deri cüzdan, deri kartlık, erkek deri çanta, deri aksesuar ve hediye koleksiyonları. 14 özgün model ve 17 kategoriyi keşfedin.'
+    'Elons Leather el yapımı erkek deri cüzdan, deri kartlık, erkek deri çanta, deri aksesuar ve hediye koleksiyonları. 16 özgün model ve 17 kategoriyi keşfedin.'
 
   const breadcrumbSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
