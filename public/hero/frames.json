@@ -1,10 +1,10 @@
 {
-  "fps": 16,
+  "fps": 24,
   "clips": {
-    "intro": 63,
-    "open_1": 63,
-    "open_2": 63,
-    "open_3": 63,
-    "open_4": 63
+    "intro": 36,
+    "open_1": 36,
+    "open_2": 36,
+    "open_3": 36,
+    "open_4": 36
   }
 }

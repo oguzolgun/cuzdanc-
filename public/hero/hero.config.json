@@ -1,5 +1,5 @@
 {
-  "fps": 16,
+  "fps": 24,
   "edgeColor": "#1b140f",
   "autoOpenFirst": true,
   "autoOpenDelayMs": 5000,
@@ -14,7 +14,7 @@
       "price": "1.600 TL",
       "colorCount": 3,
       "url": "/urun/lodos-pro-miknatisli-deri-cuzdan/",
-      "hotspot": { "x": 11.2, "y": 35.8, "w": 19.0, "h": 40.5 }
+      "hotspot": { "x": 16.1, "y": 41.0, "w": 16.9, "h": 36.9 }
     },
     {
       "index": 2,
@@ -26,7 +26,7 @@
       "price": "1.500 TL",
       "colorCount": 5,
       "url": "/urun/lodos-miknatisli-deri-cuzdan/",
-      "hotspot": { "x": 32.0, "y": 36.0, "w": 18.0, "h": 40.2 }
+      "hotspot": { "x": 33.1, "y": 41.1, "w": 16.9, "h": 36.9 }
     },
     {
       "index": 3,
@@ -38,7 +38,7 @@
       "price": "1.400 TL",
       "colorCount": 7,
       "url": "/urun/garbi-mandalli-deri-cuzdan/",
-      "hotspot": { "x": 52.0, "y": 36.8, "w": 17.8, "h": 39.5 }
+      "hotspot": { "x": 50.0, "y": 40.3, "w": 16.6, "h": 37.8 }
     },
     {
       "index": 4,
@@ -50,7 +50,7 @@
       "price": "1.499 TL",
       "colorCount": 3,
       "url": "/urun/etezyen-klasik-deri-cuzdan/",
-      "hotspot": { "x": 71.5, "y": 38.0, "w": 18.5, "h": 38.2 }
+      "hotspot": { "x": 66.7, "y": 35.2, "w": 17.4, "h": 42.9 }
     }
   ],
   "cardPlacement": {

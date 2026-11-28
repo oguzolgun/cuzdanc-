@@ -286,13 +286,13 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           p.clip = clipName
           p.t = 0
           p.dir = 0
-          p.rate = 1
+          p.rate = 1.1
           p.crossfade = {
             fromImg,
             toClip: clipName,
             toT: 0,
             startTs: performance.now(),
-            durationMs: 200,
+            durationMs: 120,
             afterDir: 1,
             afterWallet: walletIdx,
           }
@@ -302,7 +302,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           p.clip = clipName
           p.t = 0
           p.dir = 1
-          p.rate = 1
+          p.rate = 1.1
           p.crossfade = null
           setUiState('OPENING')
           startLoopRef.current()
@@ -341,7 +341,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           p.clip = cf.toClip
           p.t = cf.toT
           p.dir = cf.afterDir
-          p.rate = cf.afterDir === 1 ? 1 : 0
+          p.rate = cf.afterDir === 1 ? 1.1 : 0
           if (cf.toClip === 'idle') {
             p.activeWallet = null
             setActiveWallet(null)
@@ -403,7 +403,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                   toClip: 'idle',
                   toT: 0,
                   startTs: performance.now(),
-                  durationMs: 200,
+                  durationMs: 120,
                   afterDir: 0,
                   afterWallet: null,
                 }
@@ -494,7 +494,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           p.crossfade = null
           p.pendingTarget = null
           p.dir = 1
-          p.rate = 1
+          p.rate = 1.1
           setUiState('OPENING')
           startLoop()
         } else {
@@ -502,7 +502,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           p.crossfade = null
           p.pendingTarget = null
           p.dir = -1
-          p.rate = 1.5
+          p.rate = 1.6
           setShowCard(false)
           setUiState('CLOSING')
           startLoop()
@@ -514,7 +514,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
       p.crossfade = null
       p.pendingTarget = idx
       p.dir = -1
-      p.rate = 1.5
+      p.rate = 1.6
       setShowCard(false)
       setUiState('CLOSING')
       startLoop()
@@ -536,7 +536,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
     if (p.clip === 'idle' || p.activeWallet === null) return
     p.pendingTarget = null
     p.dir = -1
-    p.rate = 1.5
+    p.rate = 1.6
     setShowCard(false)
     setUiState('CLOSING')
     startLoop()
@@ -588,7 +588,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
         p.clip = 'intro'
         p.t = 0
         p.dir = 1
-        p.rate = 1
+        p.rate = 1.15
         setUiState('INTRO')
         startLoop()
       }
@@ -739,10 +739,10 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
     uiState === 'OPENING' || uiState === 'OPEN' || uiState === 'CLOSING'
 
   const idleSet = isMobileViewport ? 'mobile' : 'desktop'
-  const idlePosterUrl = getFrameUrl(idleSet, 'intro', CLIP_COUNTS.intro || 63)
+  const idlePosterUrl = getFrameUrl(idleSet, 'intro', CLIP_COUNTS.intro || 36)
   const fallbackOpenPosterUrl =
     isFallbackMode && activeWallet !== null
-      ? getFrameUrl(idleSet, `open_${activeWallet + 1}` as Exclude<ClipName, 'idle'>, CLIP_COUNTS[`open_${activeWallet + 1}` as Exclude<ClipName, 'idle'>] || 63)
+      ? getFrameUrl(idleSet, `open_${activeWallet + 1}` as Exclude<ClipName, 'idle'>, CLIP_COUNTS[`open_${activeWallet + 1}` as Exclude<ClipName, 'idle'>] || 36)
       : null
 
   return (

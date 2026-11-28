@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import framesJson from '../../public/hero/frames.json'
 import { categories as allCategories } from './data'
 import type { CategoryRecord, ProductRecord, ProductVariantRecord, SiteConfigRecord } from './types'
 
@@ -70,6 +71,8 @@ export function buildHomeSeo(
     inLanguage: config.language,
   }
 
+  const introPosterNum = String(framesJson.clips?.intro || 36).padStart(4, '0')
+
   return {
     title: config.seoHome.title,
     description: config.seoHome.metaDescription,
@@ -81,8 +84,8 @@ export function buildHomeSeo(
     ogImage: absUrl(config.siteUrl, config.defaultOgImage),
     ogLocale: config.locale,
     preloadImages: [
-      { href: '/hero/frames/mobile/intro/0063.webp', media: '(max-width: 767px)' },
-      { href: '/hero/frames/desktop/intro/0063.webp', media: '(min-width: 768px)' },
+      { href: `/hero/frames/mobile/intro/${introPosterNum}.webp`, media: '(max-width: 767px)' },
+      { href: `/hero/frames/desktop/intro/${introPosterNum}.webp`, media: '(min-width: 768px)' },
     ],
     jsonLd: [orgSchema, websiteSchema],
   }
