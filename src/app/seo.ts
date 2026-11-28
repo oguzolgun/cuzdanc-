@@ -80,7 +80,10 @@ export function buildHomeSeo(
     ogDescription: config.seoHome.metaDescription,
     ogImage: absUrl(config.siteUrl, config.defaultOgImage),
     ogLocale: config.locale,
-    preloadImages: [{ href: '/assets/hero/s0.webp' }],
+    preloadImages: [
+      { href: '/hero/frames/mobile/intro/0063.webp', media: '(max-width: 767px)' },
+      { href: '/hero/frames/desktop/intro/0063.webp', media: '(min-width: 768px)' },
+    ],
     jsonLd: [orgSchema, websiteSchema],
   }
 }

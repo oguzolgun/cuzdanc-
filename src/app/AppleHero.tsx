@@ -202,6 +202,8 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
+    ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
 
     const mode: 'cover' | 'contain' = window.innerWidth < 768 ? 'contain' : 'cover'
     ctx.clearRect(0, 0, targetW, targetH)
@@ -763,8 +765,8 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
             <img
               src={idlePosterUrl}
               alt="Elons Leather el yapımı hakiki deri cüzdan koleksiyonu tepsi sunumu"
-              width={1280}
-              height={720}
+              width={1920}
+              height={1080}
               fetchPriority="high"
               loading="eager"
               decoding="sync"
@@ -776,8 +778,8 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
               <img
                 src={fallbackOpenPosterUrl}
                 alt={`${activeProductMeta?.name || ''} açık görünüm`}
-                width={1280}
-                height={720}
+                width={1920}
+                height={1080}
                 className={`hero-poster-layer ${uiState === 'OPEN' ? 'is-visible' : 'is-hidden'}`}
               />
             )}
@@ -1046,7 +1048,11 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                   <div className="apple-dock-label">
                     <strong>{prod.modelName}</strong>
                     <span className="apple-dock-category">{prod.productType}</span>
-                    <span className="apple-dock-price">{formatPrice(price)}</span>
+                    {price !== null ? (
+                      <span className="apple-dock-price">{formatPrice(price)}</span>
+                    ) : (
+                      <span className="apple-dock-price-pending">Fiyat Güncelleniyor</span>
+                    )}
                   </div>
                 </Link>
               )
