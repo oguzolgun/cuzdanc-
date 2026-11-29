@@ -1,8 +1,7 @@
 {
-  "fps": 24,
+  "backdrop": "/hero/stage/backdrop.webp",
   "edgeColor": "#1b140f",
-  "autoOpenFirst": true,
-  "autoOpenDelayMs": 5000,
+  "autoOpenFirst": false,
   "products": [
     {
       "index": 1,
@@ -14,7 +13,11 @@
       "price": "1.600 TL",
       "colorCount": 3,
       "url": "/urun/lodos-pro-miknatisli-deri-cuzdan/",
-      "hotspot": { "x": 16.1, "y": 41.0, "w": 16.9, "h": 36.9 }
+      "closedImage": "/hero/stage/w1_closed.webp",
+      "openImage": "/hero/stage/w1_open.webp",
+      "openOrientation": "vertical",
+      "slotX": 24.55,
+      "highlight": "8 × 10 cm · 20 karta kadar"
     },
     {
       "index": 2,
@@ -26,7 +29,11 @@
       "price": "1.500 TL",
       "colorCount": 5,
       "url": "/urun/lodos-miknatisli-deri-cuzdan/",
-      "hotspot": { "x": 33.1, "y": 41.1, "w": 16.9, "h": 36.9 }
+      "closedImage": "/hero/stage/w2_closed.webp",
+      "openImage": "/hero/stage/w2_open.webp",
+      "openOrientation": "vertical",
+      "slotX": 41.55,
+      "highlight": "Gizli mıknatıslı çift katlı"
     },
     {
       "index": 3,
@@ -38,7 +45,11 @@
       "price": "1.400 TL",
       "colorCount": 7,
       "url": "/urun/garbi-mandalli-deri-cuzdan/",
-      "hotspot": { "x": 50.0, "y": 40.3, "w": 16.6, "h": 37.8 }
+      "closedImage": "/hero/stage/w3_closed.webp",
+      "openImage": "/hero/stage/w3_open.webp",
+      "openOrientation": "horizontal",
+      "slotX": 58.3,
+      "highlight": "Metal mandallı ince form"
     },
     {
       "index": 4,
@@ -50,11 +61,11 @@
       "price": "1.499 TL",
       "colorCount": 3,
       "url": "/urun/etezyen-klasik-deri-cuzdan/",
-      "hotspot": { "x": 66.7, "y": 35.2, "w": 17.4, "h": 42.9 }
+      "closedImage": "/hero/stage/w4_closed.webp",
+      "openImage": "/hero/stage/w4_open.webp",
+      "openOrientation": "horizontal",
+      "slotX": 75.4,
+      "highlight": "Şeffaf kimlik gözlü klasik"
     }
-  ],
-  "cardPlacement": {
-    "desktop": "right-center",
-    "mobile": "bottom-sheet"
-  }
+  ]
 }
