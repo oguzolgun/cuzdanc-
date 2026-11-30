@@ -16,14 +16,8 @@
       "closedImage": "/hero/stage/w1_closed.webp",
       "openImage": "/hero/stage/w1_open.webp",
       "openOrientation": "vertical",
-      "highlight": "8 × 10 cm · 20 karta kadar",
-      "trayImage": "/hero/stage/w1_tray.webp",
-      "trayBox": {
-        "left": 17.2917,
-        "top": 40.7407,
-        "width": 15.1042,
-        "height": 35.3704
-      }
+      "slotX": 24.55,
+      "highlight": "8 × 10 cm · 20 karta kadar"
     },
     {
       "index": 2,
@@ -38,14 +32,8 @@
       "closedImage": "/hero/stage/w2_closed.webp",
       "openImage": "/hero/stage/w2_open.webp",
       "openOrientation": "vertical",
-      "highlight": "Gizli mıknatıslı çift katlı",
-      "trayImage": "/hero/stage/w2_tray.webp",
-      "trayBox": {
-        "left": 34.5312,
-        "top": 40.9259,
-        "width": 15.1562,
-        "height": 35.1852
-      }
+      "slotX": 41.55,
+      "highlight": "Gizli mıknatıslı çift katlı"
     },
     {
       "index": 3,
@@ -60,14 +48,8 @@
       "closedImage": "/hero/stage/w3_closed.webp",
       "openImage": "/hero/stage/w3_open.webp",
       "openOrientation": "horizontal",
-      "highlight": "Metal mandallı ince form",
-      "trayImage": "/hero/stage/w3_tray.webp",
-      "trayBox": {
-        "left": 51.8229,
-        "top": 40.0926,
-        "width": 14.5312,
-        "height": 36.0185
-      }
+      "slotX": 58.3,
+      "highlight": "Metal mandallı ince form"
     },
     {
       "index": 4,
@@ -82,16 +64,8 @@
       "closedImage": "/hero/stage/w4_closed.webp",
       "openImage": "/hero/stage/w4_open.webp",
       "openOrientation": "horizontal",
-      "highlight": "Şeffaf kimlik gözlü klasik",
-      "trayImage": "/hero/stage/w4_tray.webp",
-      "trayBox": {
-        "left": 69.1146,
-        "top": 41.6667,
-        "width": 14.375,
-        "height": 34.4444
-      }
+      "slotX": 75.4,
+      "highlight": "Şeffaf kimlik gözlü klasik"
     }
-  ],
-  "trayLipImage": "/hero/stage/tray_lip.webp",
-  "trayLipTopPct": 75.6481
+  ]
 }
