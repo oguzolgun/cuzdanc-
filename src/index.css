@@ -6819,14 +6819,10 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 }
 .hint-pulse-dot { background: #A6561F; }
 @media (min-width: 769px) {
-  /* shift + enlarge the stage: wallet sits left of centre, the card gets the right side */
-  .hero-stage-box { transform: translateX(-5%) scale(1.1); transform-origin: center center; }
-  .hero-product-card-wrap { top: 46%; }
-  .hero-product-card-wrap.is-left { right: clamp(24px, 5.5vw, 84px); left: auto; }
-}
-@media (min-width: 1100px) {
-  .hero-product-card-wrap, .hero-product-card-wrap.is-left { width: 286px; right: clamp(16px, 2.2vw, 44px); left: auto; }
-  .hero-product-card { padding: 22px 22px; }
+  /* full tray scene: no zoom; card sits top-right over the empty backdrop */
+  .hero-stage-box { transform: none; }
+  .hero-product-card-wrap, .hero-product-card-wrap.is-left { top: 22px; right: clamp(16px, 2.2vw, 44px); left: auto; bottom: auto; width: 252px; transform: none !important; margin: 0 !important; }
+  .hero-product-card { padding: 16px 18px; }
 }
 @media (max-width: 768px) {
   .hero-viewport, .hero-stage-shell { background: #eadfce; }

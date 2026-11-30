@@ -3,16 +3,16 @@
   "autoOpenFirst": true,
   "durations": {
     "open": [
-      2.333,
-      2.875,
-      2.208,
-      2.417
+      3.917,
+      3.833,
+      4.0,
+      4.667
     ],
     "close": [
-      2.333,
-      2.875,
-      2.208,
-      2.417
+      3.917,
+      3.833,
+      4.0,
+      4.667
     ]
   },
   "posters": {
@@ -75,7 +75,7 @@
       "slug": "lodos-pro-miknatisli-deri-cuzdan",
       "tabLabel": "01 Lodos Pro",
       "name": "Lodos Pro",
-      "categoryLabel": "MIKNATISLI DER\u0130 C\u00dcZDAN",
+      "categoryLabel": "MIKNATISLI DERİ CÜZDAN",
       "price": "1.600 TL",
       "colorCount": 3,
       "url": "/urun/lodos-pro-miknatisli-deri-cuzdan/",
@@ -92,7 +92,7 @@
       "slug": "lodos-miknatisli-deri-cuzdan",
       "tabLabel": "02 Lodos",
       "name": "Lodos",
-      "categoryLabel": "MIKNATISLI DER\u0130 C\u00dcZDAN",
+      "categoryLabel": "MIKNATISLI DERİ CÜZDAN",
       "price": "1.500 TL",
       "colorCount": 5,
       "url": "/urun/lodos-miknatisli-deri-cuzdan/",
@@ -109,7 +109,7 @@
       "slug": "garbi-mandalli-deri-cuzdan",
       "tabLabel": "03 Garbi",
       "name": "Garbi",
-      "categoryLabel": "KLAS\u0130K DER\u0130 C\u00dcZDAN",
+      "categoryLabel": "KLASİK DERİ CÜZDAN",
       "price": "1.400 TL",
       "colorCount": 4,
       "url": "/urun/garbi-mandalli-deri-cuzdan/",
@@ -126,7 +126,7 @@
       "slug": "etezyen-klasik-deri-cuzdan",
       "tabLabel": "04 Etezyen",
       "name": "Etezyen",
-      "categoryLabel": "KLAS\u0130K DER\u0130 C\u00dcZDAN",
+      "categoryLabel": "KLASİK DERİ CÜZDAN",
       "price": "1.499 TL",
       "colorCount": 3,
       "url": "/urun/etezyen-klasik-deri-cuzdan/",
