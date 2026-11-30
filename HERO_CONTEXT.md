@@ -31,9 +31,3 @@ Fazlar: idle → opening → open → closing → idle. Kullanıcının istediğ
 
 ## Yeni klip/cüzdan eklemek
 `config.json`'a klipleri ve `products[]` kaydını (slug + hotspot) ekleyin. Hotspot'u s0.webp üzerinde ölçün (kutular o karedeki kapalı cüzdanı sarmalı). Klip 1. karesi s0 ile eşleşmeli.
-
-## Klip kaynağı (güncel)
-- open_1–4: Flow "Kas 23 - 12:54" projesindeki uç-kareye eşlemeli klipler (cüzdan 1=337d0148, 2=f22f9404, 3=5817d180, 4=ef3aab19). Omni ile TÜM damgalar kaldırıldı (düz deri). Cüzdan 1'in iç cebindeki kalan "ELON" yazısı karelerde yerel olarak silindi.
-- Hareketsiz cüzdanlar tek bir sabit ana sahne karesinden gelir (her cüzdan kendi klibinin ilk karesinden), klipten sadece hareket eden cüzdan bindirilir. Böylece sabit cüzdanlar hiç kaymaz.
-- Damga: gerçek EL monogramı (kullanıcının verdiği ikon) sonradan eklendi. Sabit cüzdanlarda sabit, hareket edende takip edilir ve cüzdan kalkarken söner (kapanışta geri gelir).
-- Süreler klip başına farklı (config.json durations). close_N = open_N tersi. Posterler: s0 = ilk kare, oN = son kare.

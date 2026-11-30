@@ -12,11 +12,13 @@ import {
 /**
  * Interactive video hero.
  *
- * Scene: a vintage trunk holding 4 wallets. Veo clips (1920x1080, 3.88 s):
- *   open_N  – wallet N lifts out of the trunk and opens
- *   close_N – the same clip reversed (wallet closes and settles back)
- * Only one clip plays at a time; the poster s0.webp (== frame 0 of every open clip)
- * is the resting state and the LCP image. See HERO_CONTEXT.md.
+ * Scene: one real product photo per wallet on a travertine block, identical camera and
+ * backdrop for all four (Flow/Veo image-to-video, 1920x1080, ~2–3 s):
+ *   open_N  – wallet N opens
+ *   close_N – the same clip reversed (wallet closes)
+ * Only one clip plays at a time. After a close finishes its last frame (wallet closed)
+ * stays on screen, so switching wallets is: close A -> dissolve to closed B -> open B.
+ * The poster s0.webp (== frame 0 of open_1) is the first paint / LCP image. See HERO_CONTEXT.md.
  */
 
 type AppleHeroProps = {
@@ -54,8 +56,8 @@ const DUR = CFG.durations
 const CARD_AT = 0.68
 const OPEN_RATE = 1.15
 const CLOSE_RATE = 1.6
-/** The opened wallet occupies the right/centre of frame; Garbi opens wide so its card goes left. */
-const CARD_SIDES: Record<string, 'left' | 'right'> = { garbi: 'left' }
+/** The stage is shifted left on desktop, so the card always sits on the right. */
+const CARD_SIDES: Record<string, 'left' | 'right'> = {}
 
 const clean = (s?: string) => (s && !/todo/i.test(s) ? s : null)
 
@@ -112,7 +114,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
   const [target, setTarget] = useState<number | null>(null)
   const [cardFor, setCardFor] = useState<number | null>(null)
   const [layer, setLayer] = useState<Layer>(null)
-  const [loading, setLoading] = useState<number | null>(null)
+  const [, setLoading] = useState<number | null>(null)
 
   const motionRef = useRef(motion)
   motionRef.current = motion
@@ -235,9 +237,9 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
         setCardFor(targetRef.current === i ? i : null)
         reconcile()
       } else if (mode === 'close' && phaseRef.current === 'closing') {
+        // keep the closed wallet's last frame on screen (no jump back to the poster)
         phaseRef.current = 'idle'
         curRef.current = null
-        setLayer(null)
         reconcile()
       }
     },
@@ -376,7 +378,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
             {/* Resting frame = first frame of every open clip; also the LCP image */}
             <img
               src={CFG.posters.s0}
-              alt="Elons Leather el yapımı hakiki deri cüzdan koleksiyonu, antika sandık içinde"
+              alt="Elons Leather el yapımı hakiki deri cüzdan, traverten taş üzerinde"
               width={1280}
               height={720}
               fetchPriority="high"
@@ -403,33 +405,6 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
             )}
 
             <div className="hero-vignette-overlay" aria-hidden="true" />
-
-            <div className="hero-hotspots">
-              {HERO_PRODUCTS.map((item, i) => {
-                const selected = target === i
-                const h = item.hotspot
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`hero-hotspot ${selected ? 'is-selected' : ''}`}
-                    style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%` }}
-                    aria-label={
-                      selected ? `${item.name} cüzdanını kapat` : `${item.name} cüzdanını aç (${item.priceLabel})`
-                    }
-                    aria-pressed={selected}
-                    onMouseEnter={() => warm('open', i)}
-                    onFocus={() => warm('open', i)}
-                    onClick={() => select(i)}
-                  >
-                    <span className="hero-hotspot-tip" aria-hidden="true">
-                      {item.name} · {item.priceLabel}
-                    </span>
-                    {loading === i && <span className="hero-hotspot-loader" aria-hidden="true" />}
-                  </button>
-                )
-              })}
-            </div>
           </div>
         </div>
 
@@ -439,13 +414,14 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
             Cebinizdeki dünyayı<br />
             <em>yeniden tanımlayın.</em>
           </h1>
-          {!isOpen && (
-            <p className="hero-idle-hint" aria-live="polite">
-              <span className="hint-pulse-dot" aria-hidden="true" />
-              İçini görmek için bir cüzdan seçin
-            </p>
-          )}
         </div>
+
+        {!isOpen && (
+          <p className="hero-idle-hint" aria-live="polite">
+            <span className="hint-pulse-dot" aria-hidden="true" />
+            İçini görmek için bir cüzdan seçin
+          </p>
+        )}
 
         {/* Product card */}
         <div

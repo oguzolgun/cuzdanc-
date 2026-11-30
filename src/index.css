@@ -6788,3 +6788,48 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
   .hero-hotspot-loader { animation: none; }
 }
 /* HERO v3 – END */
+
+/* ==========================================================================
+   HERO v4 – single-stage product scene (light studio backdrop)  · BEGIN
+   One real wallet photo per product on a travertine block; no tray, no hotspots.
+   ========================================================================== */
+.hero-viewport { background: #eadfce; }
+.hero-vignette-overlay {
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(96, 66, 40, 0.14) 100%);
+}
+.hero-clip { transition: opacity 0.32s ease; }
+.hero-main-h1 {
+  color: #3A2418;
+  text-shadow: none;
+  font-size: clamp(30px, 3.3vw, 46px);
+}
+.hero-main-h1 em { color: #A6561F; }
+.hero-idle-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  z-index: 9;
+  margin: 0;
+  background: rgba(246, 241, 231, 0.88);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  color: #3A2418;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hint-pulse-dot { background: #A6561F; }
+@media (min-width: 769px) {
+  /* shift + enlarge the stage: wallet sits left of centre, the card gets the right side */
+  .hero-stage-box { transform: translateX(-5%) scale(1.1); transform-origin: center center; }
+  .hero-product-card-wrap { top: 46%; }
+  .hero-product-card-wrap.is-left { right: clamp(24px, 5.5vw, 84px); left: auto; }
+}
+@media (min-width: 1100px) {
+  .hero-product-card-wrap, .hero-product-card-wrap.is-left { width: 286px; right: clamp(16px, 2.2vw, 44px); left: auto; }
+  .hero-product-card { padding: 22px 22px; }
+}
+@media (max-width: 768px) {
+  .hero-viewport, .hero-stage-shell { background: #eadfce; }
+  .hero-idle-hint { position: relative; left: auto; bottom: auto; transform: none; order: 4; align-self: center; margin: 10px auto 0; }
+}
+/* HERO v4 – END */

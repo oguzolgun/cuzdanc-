@@ -2,35 +2,35 @@
   "edgeColor": "#f4f5e5",
   "autoOpenFirst": true,
   "durations": {
-    "intro": 3.88,
     "open": [
-      3.667,
-      3.208,
-      3.333,
-      3.708
+      2.333,
+      2.875,
+      2.208,
+      2.417
     ],
     "close": [
-      3.667,
-      3.208,
-      3.333,
-      3.708
+      2.333,
+      2.875,
+      2.208,
+      2.417
     ]
   },
   "posters": {
     "s0": "/assets/hero/s0.webp",
-    "sEmpty": "/assets/hero/s_empty.webp",
     "open": [
       "/assets/hero/o1.webp",
       "/assets/hero/o2.webp",
       "/assets/hero/o3.webp",
       "/assets/hero/o4.webp"
+    ],
+    "closed": [
+      "/assets/hero/c1.webp",
+      "/assets/hero/c2.webp",
+      "/assets/hero/c3.webp",
+      "/assets/hero/c4.webp"
     ]
   },
   "clips": {
-    "intro": {
-      "mp4": "/assets/hero/intro.mp4",
-      "webm": "/assets/hero/intro.webm"
-    },
     "open": [
       {
         "mp4": "/assets/hero/open_1.mp4",
@@ -75,7 +75,7 @@
       "slug": "lodos-pro-miknatisli-deri-cuzdan",
       "tabLabel": "01 Lodos Pro",
       "name": "Lodos Pro",
-      "categoryLabel": "MIKNATISLI DERİ CÜZDAN",
+      "categoryLabel": "MIKNATISLI DER\u0130 C\u00dcZDAN",
       "price": "1.600 TL",
       "colorCount": 3,
       "url": "/urun/lodos-pro-miknatisli-deri-cuzdan/",
@@ -92,7 +92,7 @@
       "slug": "lodos-miknatisli-deri-cuzdan",
       "tabLabel": "02 Lodos",
       "name": "Lodos",
-      "categoryLabel": "MIKNATISLI DERİ CÜZDAN",
+      "categoryLabel": "MIKNATISLI DER\u0130 C\u00dcZDAN",
       "price": "1.500 TL",
       "colorCount": 5,
       "url": "/urun/lodos-miknatisli-deri-cuzdan/",
@@ -109,7 +109,7 @@
       "slug": "garbi-mandalli-deri-cuzdan",
       "tabLabel": "03 Garbi",
       "name": "Garbi",
-      "categoryLabel": "KLASİK DERİ CÜZDAN",
+      "categoryLabel": "KLAS\u0130K DER\u0130 C\u00dcZDAN",
       "price": "1.400 TL",
       "colorCount": 4,
       "url": "/urun/garbi-mandalli-deri-cuzdan/",
@@ -126,7 +126,7 @@
       "slug": "etezyen-klasik-deri-cuzdan",
       "tabLabel": "04 Etezyen",
       "name": "Etezyen",
-      "categoryLabel": "KLASİK DERİ CÜZDAN",
+      "categoryLabel": "KLAS\u0130K DER\u0130 C\u00dcZDAN",
       "price": "1.499 TL",
       "colorCount": 3,
       "url": "/urun/etezyen-klasik-deri-cuzdan/",
@@ -137,31 +137,5 @@
         "h": 38.2
       }
     }
-  ],
-  "ssim": {
-    "introStartVsEmpty": 0.989236,
-    "introEndVsS0": 0.988423,
-    "open": [
-      {
-        "wallet": 1,
-        "startVsS0": 0.905658,
-        "endVsOi": 0.986601
-      },
-      {
-        "wallet": 2,
-        "startVsS0": 0.89579,
-        "endVsOi": 0.986613
-      },
-      {
-        "wallet": 3,
-        "startVsS0": 0.90218,
-        "endVsOi": 0.987149
-      },
-      {
-        "wallet": 4,
-        "startVsS0": 0.905021,
-        "endVsOi": 0.987561
-      }
-    ]
-  }
+  ]
 }
