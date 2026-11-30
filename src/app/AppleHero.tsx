@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import heroConfigJson from '../../public/hero/hero.config.json'
+import heroConfigJson from '../../public/assets/hero/config.json'
 import {
   getProductStartingPrice,
   formatPrice,
@@ -9,13 +9,21 @@ import {
   type ProductVariantRecord,
 } from './data'
 
+/**
+ * Interactive video hero.
+ *
+ * Scene: a vintage trunk holding 4 wallets. Veo clips (1920x1080, 3.88 s):
+ *   open_N  – wallet N lifts out of the trunk and opens
+ *   close_N – the same clip reversed (wallet closes and settles back)
+ * Only one clip plays at a time; the poster s0.webp (== frame 0 of every open clip)
+ * is the resting state and the LCP image. See HERO_CONTEXT.md.
+ */
+
 type AppleHeroProps = {
   onAddToCart?: (product: ProductRecord, variant: ProductVariantRecord) => void
 }
 
-type WalletViewMode = 'open' | 'closed'
-
-type HeroProductConfig = {
+type HeroCfgProduct = {
   index: number
   id: string
   slug: string
@@ -25,129 +33,298 @@ type HeroProductConfig = {
   price: string
   colorCount: number
   url: string
-  closedImage: string
-  openImage: string
-  openOrientation: 'vertical' | 'horizontal'
-  slotX: number
-  highlight: string
+  hotspot: { x: number; y: number; w: number; h: number }
 }
 
-const HERO_PRODUCTS = heroConfigJson.products as HeroProductConfig[]
+type HeroProduct = HeroCfgProduct & {
+  priceLabel: string
+  highlight: string
+  colors: number
+  side: 'left' | 'right'
+}
+
+type Phase = 'idle' | 'opening' | 'open' | 'closing'
+type Layer = { mode: 'open' | 'close'; i: number } | null
+
+const CFG = heroConfigJson as typeof heroConfigJson & { products: HeroCfgProduct[] }
+const COUNT = CFG.products.length
+const DUR = CFG.durations
+
+/** Share of the open clip after which the info card fades in. */
+const CARD_AT = 0.68
+const OPEN_RATE = 1.15
+const CLOSE_RATE = 1.6
+/** The opened wallet occupies the right/centre of frame; Garbi opens wide so its card goes left. */
+const CARD_SIDES: Record<string, 'left' | 'right'> = { garbi: 'left' }
+
+const clean = (s?: string) => (s && !/todo/i.test(s) ? s : null)
+
+/** Card copy comes from data/products.json (the hero config's price/colour fields are not reliable). */
+const HERO_PRODUCTS: HeroProduct[] = CFG.products.map((cfg) => {
+  const rec = products.find((p) => p.slug === cfg.slug)
+  let priceLabel = cfg.price
+  let colors = cfg.colorCount
+  let highlight = 'Hakiki deri · El yapımı'
+  if (rec) {
+    const prices = rec.variants.map((v) => v.price).filter((n): n is number => typeof n === 'number')
+    if (prices.length) {
+      const min = Math.min(...prices)
+      const max = Math.max(...prices)
+      priceLabel = `${formatPrice(min)}${max > min ? "'den" : ''}`
+    }
+    if (rec.variants.length) colors = rec.variants.length
+    const size = clean(rec.specs?.boyut)
+    const cap = clean(rec.specs?.kartKapasitesi)
+    if (size && cap) highlight = `${size} · ${cap}`
+    else if (size || cap) highlight = (size || cap) as string
+    else {
+      const parts = [clean(rec.specs?.malzeme), clean(rec.specs?.uretim)].filter(Boolean)
+      if (parts.length) highlight = parts.join(' · ')
+    }
+  }
+  return {
+    ...cfg,
+    categoryLabel: rec ? rec.productType.toLocaleUpperCase('tr-TR') : cfg.categoryLabel,
+    priceLabel,
+    colors,
+    highlight,
+    side: CARD_SIDES[cfg.id] ?? 'right',
+  }
+})
 
 export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
   const dockRef = useRef<HTMLDivElement>(null)
-  const spotlightRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([null, null, null, null])
+  const openRefs = useRef<(HTMLVideoElement | null)[]>([])
+  const closeRefs = useRef<(HTMLVideoElement | null)[]>([])
 
-  const [activeWallet, setActiveWallet] = useState<number | null>(null)
-  const [viewMode, setViewMode] = useState<WalletViewMode>('open')
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 })
+  // engine state lives in refs; React state only mirrors what the UI needs
+  const phaseRef = useRef<Phase>('idle')
+  const curRef = useRef<number | null>(null) // wallet currently out of the trunk / animating
+  const targetRef = useRef<number | null>(null) // wallet the user wants open
+  const tokenRef = useRef(0)
+  const rafRef = useRef(0)
+  const warmed = useRef(new Set<string>())
+  const touched = useRef(false)
+  const fadeTimer = useRef(0)
 
-  const warmAsset = useCallback((url: string) => {
-    if (typeof window === 'undefined') return
-    const img = new window.Image()
-    img.src = url
+  const [motion, setMotion] = useState<'video' | 'poster'>('video')
+  const [target, setTarget] = useState<number | null>(null)
+  const [cardFor, setCardFor] = useState<number | null>(null)
+  const [layer, setLayer] = useState<Layer>(null)
+  const [loading, setLoading] = useState<number | null>(null)
+
+  const motionRef = useRef(motion)
+  motionRef.current = motion
+
+  const vid = (mode: 'open' | 'close', i: number) =>
+    (mode === 'open' ? openRefs.current[i] : closeRefs.current[i]) ?? null
+
+  const warm = useCallback((mode: 'open' | 'close', i: number) => {
+    const key = `${mode}${i}`
+    if (warmed.current.has(key)) return
+    const v = (mode === 'open' ? openRefs.current[i] : closeRefs.current[i]) ?? null
+    if (!v) return
+    warmed.current.add(key)
+    v.preload = 'auto'
+    v.load()
   }, [])
 
-  // Preload lightweight open cutouts (~330 KB total) gently in idle time so click opens in 0 ms
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const schedule =
-      typeof window.requestIdleCallback === 'function'
-        ? (cb: () => void) => window.requestIdleCallback(cb, { timeout: 1500 })
-        : (cb: () => void) => window.setTimeout(cb, 250)
-    const id = schedule(() => {
-      HERO_PRODUCTS.forEach((p) => {
-        warmAsset(p.openImage)
-      })
-    })
-    return () => {
-      if (typeof window.cancelIdleCallback === 'function') {
-        window.cancelIdleCallback(id)
-      } else {
-        window.clearTimeout(id)
-      }
-    }
-  }, [warmAsset])
+  const fail = useCallback(() => {
+    cancelAnimationFrame(rafRef.current)
+    setMotion('poster')
+    setLayer(null)
+    setLoading(null)
+    phaseRef.current = targetRef.current === null ? 'idle' : 'open'
+    curRef.current = targetRef.current
+    setCardFor(targetRef.current)
+  }, [])
 
-  const selectWallet = useCallback(
-    (idx: number) => {
-      if (idx < 0 || idx >= HERO_PRODUCTS.length) return
-      warmAsset(HERO_PRODUCTS[idx].openImage)
-      setTilt({ rx: 0, ry: 0 })
-      setActiveWallet((prev) => {
-        if (prev === idx) {
-          return null
-        }
-        setViewMode('open')
-        return idx
-      })
+  const trackCard = useCallback((i: number) => {
+    cancelAnimationFrame(rafRef.current)
+    const tick = () => {
+      const v = vid('open', i)
+      if (!v || phaseRef.current !== 'opening' || curRef.current !== i) return
+      const d = v.duration && isFinite(v.duration) ? v.duration : DUR.open[i]
+      if (v.currentTime / d >= CARD_AT) {
+        setCardFor(i)
+        return
+      }
+      rafRef.current = requestAnimationFrame(tick)
+    }
+    rafRef.current = requestAnimationFrame(tick)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const run = useCallback(
+    (mode: 'open' | 'close', i: number, from: number, rate: number) => {
+      const v = vid(mode, i)
+      if (!v) {
+        fail()
+        return
+      }
+      warm(mode, i)
+      const token = ++tokenRef.current
+      const d = v.duration && isFinite(v.duration) ? v.duration : DUR[mode][i]
+      phaseRef.current = mode === 'open' ? 'opening' : 'closing'
+      curRef.current = i
+      if (mode === 'close') {
+        cancelAnimationFrame(rafRef.current)
+        setCardFor(null)
+      }
+      setLoading(i)
+      try {
+        v.pause()
+        v.currentTime = Math.max(0, Math.min(from, d - 0.04))
+        v.playbackRate = rate
+      } catch {
+        /* metadata not ready yet – play() below still starts from 0 */
+      }
+      v.play()
+        .then(() => {
+          if (token !== tokenRef.current) return
+          setLoading(null)
+          setLayer({ mode, i })
+          window.clearTimeout(fadeTimer.current)
+          fadeTimer.current = window.setTimeout(() => {
+            // pause whatever is no longer visible once the crossfade is done
+            ;[...openRefs.current, ...closeRefs.current].forEach((o) => {
+              if (o && o !== v && !o.paused) o.pause()
+            })
+          }, 320)
+          if (mode === 'open') trackCard(i)
+        })
+        .catch(() => {
+          if (token === tokenRef.current) fail()
+        })
     },
-    [warmAsset]
+    [fail, trackCard, warm]
   )
 
-  const closeActive = useCallback(() => {
-    setActiveWallet(null)
-    setTilt({ rx: 0, ry: 0 })
-  }, [])
+  const reconcile = useCallback(() => {
+    const want = targetRef.current
+    const cur = curRef.current
+    const phase = phaseRef.current
+    if (phase === 'idle') {
+      if (want !== null) run('open', want, 0, OPEN_RATE)
+    } else if (phase === 'open') {
+      if (want !== cur && cur !== null) run('close', cur, 0, CLOSE_RATE)
+    } else if (phase === 'opening') {
+      if (want !== cur && cur !== null) {
+        // reverse from exactly where we are: close clips are the open clips played backwards
+        const v = vid('open', cur)
+        const d = v && v.duration && isFinite(v.duration) ? v.duration : DUR.open[cur]
+        run('close', cur, d - (v ? v.currentTime : 0), CLOSE_RATE)
+      }
+    } else if (phase === 'closing') {
+      if (want === cur && cur !== null) {
+        const v = vid('close', cur)
+        const d = v && v.duration && isFinite(v.duration) ? v.duration : DUR.close[cur]
+        run('open', cur, d - (v ? v.currentTime : 0), OPEN_RATE)
+      }
+      // another wallet requested while closing: wait for 'ended', then reconcile opens it
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run])
+
+  const handleEnded = useCallback(
+    (mode: 'open' | 'close', i: number) => {
+      if (curRef.current !== i) return
+      if (mode === 'open' && phaseRef.current === 'opening') {
+        phaseRef.current = 'open'
+        setCardFor(targetRef.current === i ? i : null)
+        reconcile()
+      } else if (mode === 'close' && phaseRef.current === 'closing') {
+        phaseRef.current = 'idle'
+        curRef.current = null
+        setLayer(null)
+        reconcile()
+      }
+    },
+    [reconcile]
+  )
+
+  const select = useCallback(
+    (i: number | null) => {
+      touched.current = true
+      const next = i === null || targetRef.current === i ? null : i
+      targetRef.current = next
+      setTarget(next)
+      if (motionRef.current === 'poster') {
+        setCardFor(next)
+        return
+      }
+      if (next === null) setCardFor(null)
+      reconcile()
+    },
+    [reconcile]
+  )
+
+  // Choose motion mode, warm clips gently, auto-open the first wallet.
+  useEffect(() => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection
+    if (reduce || conn?.saveData) {
+      setMotion('poster')
+      return
+    }
+    const idle =
+      typeof window.requestIdleCallback === 'function'
+        ? (cb: () => void) => window.requestIdleCallback(cb, { timeout: 2500 })
+        : (cb: () => void) => window.setTimeout(cb, 800)
+    const timers: number[] = []
+    idle(() => {
+      for (let i = 0; i < COUNT; i++) timers.push(window.setTimeout(() => warm('open', i), i * 500))
+    })
+    if (CFG.autoOpenFirst) {
+      timers.push(
+        window.setTimeout(() => {
+          if (!touched.current) {
+            targetRef.current = 0
+            setTarget(0)
+            reconcile()
+          }
+        }, 900)
+      )
+    }
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t))
+      cancelAnimationFrame(rafRef.current)
+      window.clearTimeout(fadeTimer.current)
+    }
+  }, [reconcile, warm])
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeActive()
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && targetRef.current !== null) select(null)
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [closeActive])
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [select])
 
-  // Expose window.__hero for deterministic verification & automation
+  // window.__hero – deterministic hook for automated checks
   useEffect(() => {
     const api = {
       get state() {
         return {
-          uiState: activeWallet !== null ? 'OPEN' : 'IDLE',
-          activeWallet: activeWallet !== null ? activeWallet + 1 : null,
-          viewMode,
+          phase: phaseRef.current,
+          motion: motionRef.current,
+          current: curRef.current === null ? null : curRef.current + 1,
+          target: targetRef.current === null ? null : targetRef.current + 1,
         }
       },
       select(n: number) {
-        if (n >= 1 && n <= HERO_PRODUCTS.length) {
-          setActiveWallet(n - 1)
-          setViewMode('open')
-        }
-      },
-      setView(mode: WalletViewMode) {
-        setViewMode(mode)
+        if (n >= 1 && n <= COUNT && targetRef.current !== n - 1) select(n - 1)
       },
       close() {
-        closeActive()
+        select(null)
       },
     }
     ;(window as unknown as { __hero?: typeof api }).__hero = api
     return () => {
       delete (window as unknown as { __hero?: typeof api }).__hero
     }
-  }, [activeWallet, closeActive, viewMode])
-
-  const handleStagePointerMove = useCallback(
-    (e: React.PointerEvent<HTMLDivElement>) => {
-      if (activeWallet === null || e.pointerType !== 'mouse') return
-      const rect = spotlightRef.current?.getBoundingClientRect()
-      if (!rect || rect.width === 0 || rect.height === 0) return
-      const nx = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.75)))
-      const ny = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.75)))
-      setTilt({
-        rx: Number((-ny * 4.2).toFixed(2)),
-        ry: Number((nx * 5.2).toFixed(2)),
-      })
-    },
-    [activeWallet]
-  )
-
-  const resetTilt = useCallback(() => {
-    setTilt({ rx: 0, ry: 0 })
-  }, [])
+  }, [select])
 
   const dockProducts = useMemo(() => {
     const boss = products.find((p) => p.slug === 'lodos-pro-miknatisli-deri-cuzdan')
@@ -161,83 +338,98 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
     el.scrollBy({ left: dir * 320, behavior: 'smooth' })
   }
 
-  const activeProductMeta = activeWallet !== null ? HERO_PRODUCTS[activeWallet] : null
-  const isOpen = activeWallet !== null
+  const isOpen = target !== null
+  const card = cardFor !== null ? HERO_PRODUCTS[cardFor] : null
+
+  const clip = (mode: 'open' | 'close', i: number) => {
+    const c = CFG.clips[mode][i]
+    return (
+      <video
+        key={`${mode}${i}`}
+        ref={(el) => {
+          if (mode === 'open') openRefs.current[i] = el
+          else closeRefs.current[i] = el
+        }}
+        className={`hero-clip ${layer && layer.mode === mode && layer.i === i ? 'is-on' : ''}`}
+        muted
+        playsInline
+        preload="none"
+        tabIndex={-1}
+        aria-hidden="true"
+        disablePictureInPicture
+        onEnded={() => handleEnded(mode, i)}
+        onError={() => {
+          if (curRef.current === i) fail()
+        }}
+      >
+        <source src={c.webm} type="video/webm" />
+        <source src={c.mp4} type="video/mp4" />
+      </video>
+    )
+  }
 
   return (
-    <section
-      className="interactive-hero"
-      id="hero"
-      aria-label="Elons Leather İnteraktif Cüzdan Sahnesi"
-    >
-      <div
-        className="hero-viewport"
-        onPointerMove={handleStagePointerMove}
-        onPointerLeave={resetTilt}
-      >
-        <div
-          className="hero-stage-shell"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && isOpen) {
-              closeActive()
-            }
-          }}
-        >
+    <section className="interactive-hero" id="hero" aria-label="Elons Leather İnteraktif Cüzdan Sahnesi">
+      <div className="hero-viewport">
+        <div className="hero-stage-shell">
           <div className="hero-stage-box">
-            {/* Fixed 1920x1080 studio tray & luggage backdrop (LCP image) */}
+            {/* Resting frame = first frame of every open clip; also the LCP image */}
             <img
-              src={heroConfigJson.backdrop}
-              alt="Elons Leather el yapımı hakiki deri cüzdan koleksiyonu tepsi sunumu"
-              width={1920}
-              height={1080}
+              src={CFG.posters.s0}
+              alt="Elons Leather el yapımı hakiki deri cüzdan koleksiyonu, antika sandık içinde"
+              width={1280}
+              height={720}
               fetchPriority="high"
               loading="eager"
               decoding="sync"
-              className="hero-stage-backdrop"
-              onClick={() => {
-                if (isOpen) closeActive()
-              }}
+              className="hero-stage-poster"
             />
 
-            {/* 4 Real Cutout Closed Wallets Seated in Tray Compartments */}
-            <div className="hero-tray-wallets">
-              {HERO_PRODUCTS.map((item, idx) => {
-                const isSelected = activeWallet === idx
-                const isRecessed = isOpen && !isSelected
+            {motion === 'poster' && target !== null && (
+              <img
+                key={target}
+                src={CFG.posters.open[target]}
+                alt={`${HERO_PRODUCTS[target].name} açık görünüm`}
+                className="hero-open-poster"
+                decoding="async"
+              />
+            )}
+
+            {motion === 'video' && (
+              <div className="hero-clip-layer" aria-hidden="true">
+                {HERO_PRODUCTS.map((_, i) => clip('open', i))}
+                {HERO_PRODUCTS.map((_, i) => clip('close', i))}
+              </div>
+            )}
+
+            <div className="hero-vignette-overlay" aria-hidden="true" />
+
+            <div className="hero-hotspots">
+              {HERO_PRODUCTS.map((item, i) => {
+                const selected = target === i
+                const h = item.hotspot
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    className={`hero-tray-wallet hero-tray-wallet--${item.id} ${
-                      isSelected ? 'is-lifted' : ''
-                    } ${isRecessed ? 'is-recessed' : ''}`}
-                    style={{ left: `${item.slotX}%` }}
-                    aria-label={`${item.name} cüzdanını incele (${item.price})`}
-                    aria-pressed={isSelected}
-                    onMouseEnter={() => warmAsset(item.openImage)}
-                    onFocus={() => warmAsset(item.openImage)}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      selectWallet(idx)
-                    }}
+                    className={`hero-hotspot ${selected ? 'is-selected' : ''}`}
+                    style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%` }}
+                    aria-label={
+                      selected ? `${item.name} cüzdanını kapat` : `${item.name} cüzdanını aç (${item.priceLabel})`
+                    }
+                    aria-pressed={selected}
+                    onMouseEnter={() => warm('open', i)}
+                    onFocus={() => warm('open', i)}
+                    onClick={() => select(i)}
                   >
-                    <span className="hero-wallet-aura" aria-hidden="true" />
-                    <span className="hero-wallet-ground-shadow" aria-hidden="true" />
-                    <span className="hero-wallet-tooltip" role="tooltip">
-                      {item.name} · {item.price}
+                    <span className="hero-hotspot-tip" aria-hidden="true">
+                      {item.name} · {item.priceLabel}
                     </span>
-                    <img
-                      src={item.closedImage}
-                      alt={`${item.name} kapalı görünüm`}
-                      className="hero-wallet-closed-img"
-                      decoding="async"
-                    />
+                    {loading === i && <span className="hero-hotspot-loader" aria-hidden="true" />}
                   </button>
                 )
               })}
             </div>
-
-            <div className="hero-vignette-overlay" aria-hidden="true" />
           </div>
         </div>
 
@@ -255,69 +447,17 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           )}
         </div>
 
-        {/* Floating Studio Showcase (Exact PDP 1 & 2 Real Photos) */}
+        {/* Product card */}
         <div
-          ref={spotlightRef}
-          className={`hero-spotlight-stage ${isOpen ? 'is-visible' : ''} ${
-            activeProductMeta ? `is-${activeProductMeta.openOrientation}` : ''
-          }`}
-          style={
-            {
-              '--rx': `${tilt.rx}deg`,
-              '--ry': `${tilt.ry}deg`,
-            } as React.CSSProperties
-          }
-          hidden={!activeProductMeta}
-        >
-          {activeProductMeta && (
-            <>
-              <div className="hero-spotlight-glow" aria-hidden="true" />
-              <div
-                className="hero-spotlight-figure"
-                onClick={() => setViewMode((v) => (v === 'open' ? 'closed' : 'open'))}
-                title="Görünümü değiştirmek için tıklayın"
-              >
-                <img
-                  key={`${activeProductMeta.id}-open`}
-                  src={activeProductMeta.openImage}
-                  alt={`${activeProductMeta.name} iç ve açık görünüm`}
-                  fetchPriority="low"
-                  decoding="async"
-                  className={`hero-spotlight-img is-open-img ${
-                    viewMode === 'open' ? 'is-active' : 'is-inactive'
-                  }`}
-                />
-                <img
-                  key={`${activeProductMeta.id}-closed`}
-                  src={activeProductMeta.closedImage}
-                  alt={`${activeProductMeta.name} dış ve kapalı görünüm`}
-                  fetchPriority="low"
-                  decoding="async"
-                  className={`hero-spotlight-img is-closed-img ${
-                    viewMode === 'closed' ? 'is-active' : 'is-inactive'
-                  }`}
-                />
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Product Detail Glass Card */}
-        <div
-          className={`hero-product-card-wrap ${activeProductMeta ? 'is-visible' : ''}`}
-          role="tabpanel"
+          className={`hero-product-card-wrap ${card ? 'is-visible' : ''} ${card?.side === 'left' ? 'is-left' : ''}`}
+          role="region"
+          aria-label="Seçili cüzdan bilgisi"
           aria-live="polite"
-          aria-hidden={!activeProductMeta}
-          hidden={!activeProductMeta}
+          hidden={!card}
         >
-          {activeProductMeta && (
+          {card && (
             <div className="hero-product-card">
-              <svg
-                className="hero-card-stitch-svg"
-                aria-hidden="true"
-                viewBox="0 0 360 320"
-                preserveAspectRatio="none"
-              >
+              <svg className="hero-card-stitch-svg" aria-hidden="true" viewBox="0 0 360 320" preserveAspectRatio="none">
                 <rect
                   x="3"
                   y="3"
@@ -333,38 +473,18 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                 />
               </svg>
 
-              <span className="hero-card-cat">{activeProductMeta.categoryLabel}</span>
-              <h2 className="hero-card-title">{activeProductMeta.name}</h2>
-              <p className="hero-card-price">{activeProductMeta.price}</p>
+              <span className="hero-card-cat">{card.categoryLabel}</span>
+              <h2 className="hero-card-title">{card.name}</h2>
+              <p className="hero-card-price">{card.priceLabel}</p>
               <p className="hero-card-meta">
-                {activeProductMeta.highlight} · {activeProductMeta.colorCount} renk
+                {card.highlight} · {card.colors} renk
               </p>
 
-              {/* Open / Closed Real PDP View Switcher */}
-              <div className="hero-view-toggle" role="group" aria-label="Cüzdan görünümü">
-                <button
-                  type="button"
-                  className={`hero-view-btn ${viewMode === 'open' ? 'is-active' : ''}`}
-                  aria-pressed={viewMode === 'open'}
-                  onClick={() => setViewMode('open')}
-                >
-                  İç Görünüm
-                </button>
-                <button
-                  type="button"
-                  className={`hero-view-btn ${viewMode === 'closed' ? 'is-active' : ''}`}
-                  aria-pressed={viewMode === 'closed'}
-                  onClick={() => setViewMode('closed')}
-                >
-                  Dış Görünüm
-                </button>
-              </div>
-
               <div className="hero-card-actions">
-                <Link to={activeProductMeta.url} className="hero-card-btn-primary">
+                <Link to={card.url} className="hero-card-btn-primary">
                   Ürünü İncele →
                 </Link>
-                <button type="button" className="hero-card-btn-quiet" onClick={closeActive}>
+                <button type="button" className="hero-card-btn-quiet" onClick={() => select(null)}>
                   Tüm modeller
                 </button>
               </div>
@@ -372,7 +492,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
           )}
         </div>
 
-        {/* Bottom 4-Wallet Selector Tablist */}
+        {/* Bottom 4-wallet selector */}
         <div className="hero-selector-bar">
           <div
             className="hero-selector-tablist"
@@ -382,48 +502,41 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
               const currentIdx = tabRefs.current.findIndex((el) => el === document.activeElement)
               if (e.key === 'ArrowRight') {
                 e.preventDefault()
-                const next = (currentIdx + 1) % HERO_PRODUCTS.length
-                tabRefs.current[next]?.focus()
+                tabRefs.current[(currentIdx + 1) % COUNT]?.focus()
               } else if (e.key === 'ArrowLeft') {
                 e.preventDefault()
-                const prev = (currentIdx - 1 + HERO_PRODUCTS.length) % HERO_PRODUCTS.length
-                tabRefs.current[prev]?.focus()
-              } else if (e.key === 'Enter' || e.key === ' ') {
-                if (currentIdx >= 0) {
-                  e.preventDefault()
-                  selectWallet(currentIdx)
-                }
+                tabRefs.current[(currentIdx - 1 + COUNT) % COUNT]?.focus()
+              } else if ((e.key === 'Enter' || e.key === ' ') && currentIdx >= 0) {
+                e.preventDefault()
+                select(currentIdx)
               }
             }}
           >
-            {HERO_PRODUCTS.map((item, idx) => {
-              const isActive = activeWallet === idx
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`hero-selector-tab ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => warmAsset(item.openImage)}
-                  onFocus={() => warmAsset(item.openImage)}
-                  onClick={() => selectWallet(idx)}
-                >
-                  <span>{item.tabLabel}</span>
-                </button>
-              )
-            })}
+            {HERO_PRODUCTS.map((item, idx) => (
+              <button
+                key={item.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el
+                }}
+                type="button"
+                role="tab"
+                aria-selected={target === idx}
+                className={`hero-selector-tab ${target === idx ? 'is-active' : ''}`}
+                onMouseEnter={() => warm('open', idx)}
+                onFocus={() => warm('open', idx)}
+                onClick={() => select(idx)}
+              >
+                <span>{item.tabLabel}</span>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Crawlable SEO Product Links */}
+        {/* Crawlable SEO product links */}
         <nav className="sr-only" aria-label="Öne Çıkan Cüzdan Bağlantıları">
           {HERO_PRODUCTS.map((item) => (
             <Link key={item.id} to={item.url}>
-              {item.name} - {item.price}
+              {item.name} - {item.priceLabel}
             </Link>
           ))}
         </nav>
