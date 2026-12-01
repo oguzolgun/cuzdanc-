@@ -28,7 +28,8 @@ type HeroProductConfig = {
   closedImage: string
   openImage: string
   openOrientation: 'vertical' | 'horizontal'
-  slotX: number
+  trayImage: string
+  trayBox: { left: number; top: number; width: number; height: number }
   highlight: string
 }
 
@@ -211,7 +212,12 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                     className={`hero-tray-wallet hero-tray-wallet--${item.id} ${
                       isSelected ? 'is-lifted' : ''
                     } ${isRecessed ? 'is-recessed' : ''}`}
-                    style={{ left: `${item.slotX}%` }}
+                    style={{
+                      left: `${item.trayBox.left}%`,
+                      top: `${item.trayBox.top}%`,
+                      width: `${item.trayBox.width}%`,
+                      height: `${item.trayBox.height}%`,
+                    }}
                     aria-label={`${item.name} cüzdanını incele (${item.price})`}
                     aria-pressed={isSelected}
                     onMouseEnter={() => warmAsset(item.openImage)}
@@ -222,12 +228,11 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                     }}
                   >
                     <span className="hero-wallet-aura" aria-hidden="true" />
-                    <span className="hero-wallet-ground-shadow" aria-hidden="true" />
                     <span className="hero-wallet-tooltip" role="tooltip">
                       {item.name} · {item.price}
                     </span>
                     <img
-                      src={item.closedImage}
+                      src={item.trayImage}
                       alt={`${item.name} kapalı görünüm`}
                       className="hero-wallet-closed-img"
                       decoding="async"
@@ -236,6 +241,21 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
                 )
               })}
             </div>
+
+            {/* Front stitched tray lip sits in front so wallets look seated inside compartments */}
+            <img
+              src={heroConfigJson.trayLipImage}
+              alt=""
+              aria-hidden="true"
+              className="hero-tray-lip-overlay"
+              style={{
+                left: `${heroConfigJson.trayLipBox.left}%`,
+                top: `${heroConfigJson.trayLipBox.top}%`,
+                width: `${heroConfigJson.trayLipBox.width}%`,
+                height: `${heroConfigJson.trayLipBox.height}%`,
+              }}
+              decoding="async"
+            />
 
             <div className="hero-vignette-overlay" aria-hidden="true" />
           </div>
