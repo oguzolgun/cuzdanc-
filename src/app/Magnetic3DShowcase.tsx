@@ -16,18 +16,18 @@ interface ShowcaseFeature {
 const FEATURES: ShowcaseFeature[] = [
   {
     id: 'emboss',
-    step: '01 · DOKU & DİKİŞ',
+    step: 'DOKU & DİKİŞ',
     title: 'Doğal Damarlı Deri & Saraciye Dikişi',
     body: 'Her Lodos Pro ve Etezyen modeli, doğal damarlı hakiki dana derisinden el işçiliğiyle kesilir ve mumlu iplikle özenle dikilir.',
     image: '/assets/products/elon-leather-lodos-pro-taba-miknatisli-deri-cuzdan-4-detay.webp',
     thumb: '/assets/products/elon-leather-lodos-pro-taba-miknatisli-deri-cuzdan-4-detay-600.webp',
     alt: 'Lodos Pro Taba hakiki deri cüzdan dikiş ve deri dokusu detayı',
-    ctaLabel: "Lodos Pro'yu İncele (1.600 TL) →",
+    ctaLabel: "Lodos Pro'yu İncele →",
     ctaUrl: '/urun/lodos-pro-miknatisli-deri-cuzdan/',
   },
   {
     id: 'interior',
-    step: '02 · İÇ MİMARİ',
+    step: 'İÇ MİMARİ',
     title: 'Kompakt Ölçüde Geniş Kart & Banknot Düzeni',
     body: '8 x 10 cm kompakt formda 20 karta kadar kapasite ve çift banknot bölmesiyle cebinizde şişkinlik yaratmadan tüm düzeni korur.',
     image: '/assets/products/elon-leather-lodos-pro-taba-miknatisli-deri-cuzdan-2-acik-gorunum.webp',
@@ -38,13 +38,13 @@ const FEATURES: ShowcaseFeature[] = [
   },
   {
     id: 'craft',
-    step: '03 · ZANAAT',
+    step: 'ZANAAT',
     title: 'Zamansız Klasik & İnce Formlar',
     body: 'Geleneksel katlanır cüzdan alışkanlığını modern dikiş çizgileriyle buluşturan Etezyen ve Garbi serileri, kullanıldıkça size özel patina kazanır.',
     image: '/assets/products/elon-leather-etezyen-taba-klasik-deri-cuzdan-4-detay.webp',
     thumb: '/assets/products/elon-leather-etezyen-taba-klasik-deri-cuzdan-4-detay-600.webp',
     alt: 'Etezyen Taba klasik hakiki deri cüzdan dikiş ve yüzey detayı',
-    ctaLabel: "Etezyen'i İncele (1.499 TL) →",
+    ctaLabel: "Etezyen'i İncele →",
     ctaUrl: '/urun/etezyen-klasik-deri-cuzdan/',
   },
 ]

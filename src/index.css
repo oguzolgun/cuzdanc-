@@ -91,7 +91,7 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .menu-content > .overline { margin-bottom: 22px; color: #cf8d65; }
 .menu-content nav { display: flex; flex-direction: column; }
 .menu-content nav a {
-  display: grid; grid-template-columns: 38px 1fr auto; align-items: center; padding: 10px 0;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 0;
   font-family: 'Cormorant Garamond', serif; font-size: clamp(24px,2.9vw,44px);
   border-bottom: 1px solid rgba(244,239,230,.12);
 }
@@ -1735,7 +1735,7 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .service-strip > div { padding: 0 4vw; border-right: 1px solid var(--line); }
 .service-strip > div:last-child { border: 0; }
 .service-strip span { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--cognac); font-weight: 600; }
-.service-strip h3 { margin: 24px 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; }
+.service-strip h3 { margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; }
 .service-strip p { color: #574f48; font-size: 13px; line-height: 1.55; }
 
 /* Catalog Page */
@@ -2934,7 +2934,7 @@ svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 28px;
   font-weight: 500;
-  margin: 14px 0 10px;
+  margin: 0 0 10px;
 }
 
 .story-card p {

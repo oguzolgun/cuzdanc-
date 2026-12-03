@@ -297,16 +297,12 @@ export function HeaderNav({ cartCount, onOpenCart, onOpenMobileMenu }: HeaderNav
                   </li>
                   {activeChildren.map((sub) => (
                     <li key={sub.slug}>
-                      <Link to={`/${sub.slug}/`}>
-                        {sub.name} ({getProductsByCategory(sub.slug).length})
-                      </Link>
+                      <Link to={`/${sub.slug}/`}>{sub.name}</Link>
                     </li>
                   ))}
                   {activeChildren.length === 0 && (
                     <li>
-                      <Link to="/erkek-deri-cuzdan/ince/">
-                        İnce Deri Cüzdanlar ({getProductsByCategory('erkek-deri-cuzdan/ince').length})
-                      </Link>
+                      <Link to="/erkek-deri-cuzdan/ince/">İnce Deri Cüzdanlar</Link>
                     </li>
                   )}
                   <li>

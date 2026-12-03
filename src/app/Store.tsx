@@ -277,23 +277,17 @@ export function StoreLayout() {
           </button>
           <p className="overline">ELONS LEATHER · KOLEKSİYON DİZİNİ</p>
           <nav aria-label="Mobil Kategori Menüsü">
-            {categories.map((category, idx) => {
-              const modelCount = getProductsByCategory(category.slug).length
-              return (
-                <NavLink
-                  key={category.slug}
-                  to={`/${category.slug}/`}
-                  className={category.parentSlug ? 'is-sub-link' : 'is-parent-link'}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <small>{String(idx + 1).padStart(2, '0')}</small>
-                  <span>
-                    {category.parentSlug ? `↳ ${category.name}` : category.name} <em>({modelCount})</em>
-                  </span>
-                  <Icon name="arrow" />
-                </NavLink>
-              )
-            })}
+            {categories.map((category) => (
+              <NavLink
+                key={category.slug}
+                to={`/${category.slug}/`}
+                className={category.parentSlug ? 'is-sub-link' : 'is-parent-link'}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>{category.parentSlug ? `↳ ${category.name}` : category.name}</span>
+                <Icon name="arrow" />
+              </NavLink>
+            ))}
           </nav>
           <div className="menu-secondary">
             <Link to="/hikayemiz/" onClick={() => setMenuOpen(false)}>
@@ -682,7 +676,7 @@ export function HomePage() {
         </div>
         <div className="category-runway-actions">
           <Link to="/kategoriler/" className="category-runway-more-btn">
-            Tüm Kategorileri Gör ({categories.length} Kategori) →
+            Tüm Kategorileri Gör →
           </Link>
         </div>
       </section>
@@ -754,17 +748,14 @@ export function HomePage() {
       {/* Honest Service Pillars (Zero unconfirmed claims) */}
       <section className="service-strip">
         <div>
-          <span>01</span>
           <h3>İsteğe Bağlı İsim Baskısı</h3>
           <p>Koleksiyondaki tüm modellerde deriye sıcak gofraj baskıyla ücretsiz isim işlenebilir.</p>
         </div>
         <div>
-          <span>02</span>
           <h3>Doğal Hakiki Deri</h3>
           <p>Her seri, günlük kullanım alışkanlıklarına göre el işçiliğiyle üretilen hakiki derilerden oluşur.</p>
         </div>
         <div>
-          <span>03</span>
           <h3>Model Bazlı Şeffaf Varyantlar</h3>
           <p>Her model tek sayfada gerçek renk seçenekleriyle sunulur; yalnızca doğrulanan teknik veriler paylaşılır.</p>
         </div>
@@ -897,7 +888,7 @@ export function CategoryPage() {
               to={`/${cat.slug}/`}
               className={`pill-link ${cat.slug === category.slug ? 'active' : ''}`}
             >
-              {cat.name} ({getProductsByCategory(cat.slug).length})
+              {cat.name}
             </Link>
           ))}
         </div>
@@ -1752,7 +1743,6 @@ export function BrandStoryPage() {
 
       <section className="story-pillars">
         <article className="story-card">
-          <span>01</span>
           <h2>Malzeme Odaklı Üretim</h2>
           <p>
             Koleksiyondaki cüzdan, kartlık, pasaportluk ve çantalar yalnızca hakiki deriden üretilir. Doğal damarlı
@@ -1760,7 +1750,6 @@ export function BrandStoryPage() {
           </p>
         </article>
         <article className="story-card">
-          <span>02</span>
           <h2>Model Başına Tek Standart</h2>
           <p>
             Aynı modelin renk seçeneklerini dağınık sayfalar yerine tek bir merkezî ürün sayfasında topluyoruz. Taba,
@@ -1768,7 +1757,6 @@ export function BrandStoryPage() {
           </p>
         </article>
         <article className="story-card">
-          <span>03</span>
           <h2>Kişiye Özel Dokunuş</h2>
           <p>
             Sıcak gofraj baskı uygulamasıyla tüm ürünlere ücretsiz isim veya baş harf işleyebiliyoruz. Seçili Lodos Pro
@@ -1785,7 +1773,7 @@ export function BrandStoryPage() {
         <div className="story-links-row">
           {parentCategories.map((cat) => (
             <Link key={cat.slug} to={`/${cat.slug}/`} className="apple-btn-secondary">
-              {cat.name} ({getProductsByCategory(cat.slug).length}) →
+              {cat.name} →
             </Link>
           ))}
           <Link to="/kategoriler/" className="apple-btn-primary">
@@ -1839,23 +1827,20 @@ export function AllCategoriesPage() {
             className={`all-cats-tab-btn ${activeTab === 'all' ? 'is-active' : ''}`}
             onClick={() => setActiveTab('all')}
           >
-            Tüm Kategoriler ({categories.length})
+            Tüm Kategoriler
           </button>
-          {parentCategories.map((parent) => {
-            const count = getChildCategories(parent.slug).length
-            return (
-              <button
-                type="button"
-                key={parent.slug}
-                role="tab"
-                aria-selected={activeTab === parent.slug}
-                className={`all-cats-tab-btn ${activeTab === parent.slug ? 'is-active' : ''}`}
-                onClick={() => setActiveTab(parent.slug)}
-              >
-                {parent.name} {count > 0 ? `(${count})` : `(${getProductsByCategory(parent.slug).length})`}
-              </button>
-            )
-          })}
+          {parentCategories.map((parent) => (
+            <button
+              type="button"
+              key={parent.slug}
+              role="tab"
+              aria-selected={activeTab === parent.slug}
+              className={`all-cats-tab-btn ${activeTab === parent.slug ? 'is-active' : ''}`}
+              onClick={() => setActiveTab(parent.slug)}
+            >
+              {parent.name}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -1925,17 +1910,14 @@ export function AllCategoriesPage() {
 
       <section className="service-strip">
         <div>
-          <span>01</span>
           <h3>İsteğe Bağlı İsim Baskısı</h3>
           <p>Koleksiyondaki tüm modellerde deriye sıcak gofraj baskıyla ücretsiz isim işlenebilir.</p>
         </div>
         <div>
-          <span>02</span>
           <h3>Doğal Hakiki Deri</h3>
           <p>Her seri, günlük kullanım alışkanlıklarına göre el işçiliğiyle üretilen hakiki derilerden oluşur.</p>
         </div>
         <div>
-          <span>03</span>
           <h3>Model Bazlı Şeffaf Varyantlar</h3>
           <p>Her model tek sayfada gerçek renk seçenekleriyle sunulur; yalnızca doğrulanan teknik veriler paylaşılır.</p>
         </div>
