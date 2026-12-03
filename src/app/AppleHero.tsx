@@ -76,6 +76,7 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
       if (idx < 0 || idx >= HERO_PRODUCTS.length) return
       warmAsset(HERO_PRODUCTS[idx].openImage)
       setTilt({ rx: 0, ry: 0 })
+      const isClosing = activeWallet === idx
       setActiveWallet((prev) => {
         if (prev === idx) {
           return null
@@ -83,8 +84,23 @@ export function AppleHero({ onAddToCart: _onAddToCart }: AppleHeroProps) {
         setViewMode('open')
         return idx
       })
+      if (!isClosing && typeof window !== 'undefined') {
+        const isStacked =
+          window.innerWidth <= 960 || window.innerWidth / window.innerHeight <= 1.25
+        if (isStacked) {
+          window.requestAnimationFrame(() => {
+            const el = spotlightRef.current
+            if (!el) return
+            const rect = el.getBoundingClientRect()
+            if (rect.bottom > window.innerHeight || rect.top < 0) {
+              const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+              el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' })
+            }
+          })
+        }
+      }
     },
-    [warmAsset]
+    [activeWallet, warmAsset]
   )
 
   const closeActive = useCallback(() => {
